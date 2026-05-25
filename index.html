@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Home Control Dashboard</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0b0f17;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      font-size: 32px;
+    }
+
+    p {
+      opacity: 0.6;
+      margin-bottom: 30px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 15px;
+      width: 100%;
+      max-width: 700px;
+    }
+
+    button {
+      padding: 18px;
+      border: none;
+      border-radius: 14px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .pc { background: #4f7cff; color: white; }
+    .game { background: #ff4f7c; color: white; }
+    .bed { background: #7c4fff; color: white; }
+    .focus { background: #2dd4bf; color: black; }
+    .orbital { background: #ffb020; color: black; }
+
+    .footer {
+      margin-top: 30px;
+      font-size: 12px;
+      opacity: 0.4;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>🧠 Home Control</h1>
+  <p>NFC + PC + Smart Actions Dashboard</p>
+
+  <div class="grid">
+
+    <button class="game" onclick="go('GAMING')">
+      🎮 Gaming Mode
+    </button>
+
+    <button class="pc" onclick="go('ROBLOX')">
+      🟦 Roblox Mode
+    </button>
+
+    <button class="pc" onclick="go('DISCORD')">
+      💬 Discord
+    </button>
+
+    <button class="focus" onclick="go('FOCUS')">
+      🧠 Focus Mode
+    </button>
+
+    <button class="bed" onclick="go('BED')">
+      🛏️ Bed Mode
+    </button>
+
+    <button class="orbital" onclick="go('ORBITAL')">
+      🌙 Orbital
+    </button>
+
+  </div>
+
+  <div class="footer">
+    NFC-ready control panel • Vercel dashboard
+  </div>
+
+  <script>
+
+    // 🔥 REPLACE THESE AFTER YOU GIVE YOUR LINKS
+
+    const LINKS = {
+      GAMING: "http://YOUR_PC_IP:5000/gaming",
+      ROBLOX: "http://YOUR_PC_IP:5000/roblox",
+      DISCORD: "http://YOUR_PC_IP:5000/discord",
+      FOCUS: "http://YOUR_PC_IP:5000/focus",
+      BED: "https://bit.ly/4uzJlFE",
+      ORBITAL: "http://YOUR_PC_IP:5000/orbital"
+    };
+
+    function go(key) {
+      window.location.href = LINKS[key];
+    }
+
+  </script>
+
+</body>
+</html>
